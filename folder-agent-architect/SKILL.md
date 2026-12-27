@@ -65,10 +65,10 @@ Build to these defaults. To break one on purpose, write the reason in the neares
 1. **One folder, one job.** Each folder states its own purpose in a file inside it. The structure is the documentation.
 2. **A small, stable entry file.** `AGENTS.md` at the root answers three questions: where am I, where does everything live, and where do I go for task X. It stays under about 60 lines, routes, and never holds content. Every other harness gets a one-line pointer, never a second copy: `CLAUDE.md` contains `@AGENTS.md`, `GEMINI.md` contains `@./AGENTS.md`, and any other harness gets "Read AGENTS.md first." Always write the pointer for the harness you're running in.
 3. **Numbering encodes order.** Use `01_`, `02_` and so on wherever sequence matters.
-4. **Every working folder has a contract.** Its `CONTEXT.md` lists exact input paths (working and reference), the process, the outputs and exactly one check. Start from [assets/templates/stage-CONTEXT.md](assets/templates/stage-CONTEXT.md).
+4. **Every working folder has a contract.** Its `CONTEXT.md` lists exact input paths (working and reference), the process, the outputs and exactly one check. Start from [assets/templates/stage-CONTEXT.md](assets/templates/stage-CONTEXT.md). If the folder uses skills, scripts or connectors, its Tools table says when to use each one, why, and whether it can write.
 5. **Factory vs. product.** Stable references (voice, rules, schemas, templates) live in `_shared/`, apart from per-run outputs. References constrain the work; inputs are what gets worked on.
 6. **Every step ends at a check.** The checker is a person, a script or a small model. A check that isn't a person writes `check.md` beside the output, with `pass` or `fail: <why>` as its first line. A fail stops the run.
-7. **Load only what the step needs.** A step's contract plus its inputs stays under about 8,000 tokens. Prevent bloat; don't compress after the fact.
+7. **Load only what the step needs.** A step's contract plus its inputs stays under about 8,000 tokens. When one folder handles several kinds of task, its Load by task table says what each task loads and skips. Prevent bloat; don't compress after the fact.
 8. **Plain text, linkable, queryable.** Use markdown with YAML frontmatter and relative links that resolve. Give each fact one home; a link beats a copy.
 9. **Status lives on disk.** Status is what exists, or one status line in the file it describes. Generated indexes are rebuilt by script and never hand-edited.
 10. **Instantiate by copying.** New work starts as a copy from `_templates/`. Scripts live in `_tools/`.
@@ -102,6 +102,8 @@ Deliver the workspace as a zip, or write it into the user's folder when one is c
    - From `AGENTS.md` plus at most two more reads, can you tell where you are and where to go for the current task?
    - Does every contract name exact inputs, the job, the output and the check?
    - Can you state status from disk alone?
+   - Where a folder has a Load by task table, does each of its tasks match exactly one row, and is every file in the table also listed under Inputs?
+   - Does every listed tool exist in the harness being used, with a trigger, a reason and an access level?
    - Is any routing file holding content, or any fact stored twice?
    - Does `python -I _tools/links.py` pass?
    - Does every step stay under about 8,000 tokens?

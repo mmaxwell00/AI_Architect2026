@@ -36,10 +36,11 @@ The structure is already present in how the person describes their work. Your jo
 ## 5. Actions, tools and people
 - Beyond reading and writing files, what must the work *do*: send email, update a CRM, schedule, publish?
 - Which connectors or MCPs are available? Which models and harnesses will people use?
+- For each skill, script or connector: at which step is it needed, why, and does it only read or also write?
 - Who else touches this work, and what do they need to find without asking you?
 - How will it be shared: local only, Google Drive or OneDrive, a platform?
 
-**Becomes:** process steps that name the connector to use, pointer files for each harness, permissions for each folder, and routing rows for each role.
+**Becomes:** a Tools table in each contract that uses one, process steps that name the connector to use, pointer files for each harness, permissions for each folder, and routing rows for each role.
 
 ## 6. Risk
 - What sensitive data is involved, and where must it stay?
