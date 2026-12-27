@@ -1,6 +1,13 @@
 # AI_Architect2026
 
-A skill for building AI agents out of folders instead of frameworks.
+Skills for building AI agents out of folders instead of frameworks.
+
+| Skill | Use it when | What you get |
+|---|---|---|
+| [folder-agent-architect](folder-agent-architect/SKILL.md) | The work matters, repeats or is shared, or you need to restructure an existing folder | An interview, approval gates, a safety plan and a validated workspace for any AI model |
+| [three-layer-workspace](three-layer-workspace/SKILL.md) | You want a simple starter for Claude Code quickly | A map, routed rooms, and tables of what to load and skip |
+
+Think of `three-layer-workspace` as the quick-start card and `folder-agent-architect` as the full manual. The sections below describe `folder-agent-architect` unless they say otherwise.
 
 **folder-agent-architect** interviews you about what your agent needs to accomplish: the resources, the content, the actions, the people, the risks, and what *finished* actually looks like. It then designs, scaffolds and validates a workspace that any AI model can navigate. That includes Claude, ChatGPT/Codex, Gemini, Copilot, Cursor and local models.
 
@@ -14,7 +21,7 @@ Think of it like a well-labeled library rather than a librarian who reads you ev
 - **Checked.** Every step ends at a check by a person, a script or a small model, so a wrong turn is caught before the next step builds on it.
 - **Scales with tools you already have.** Share the folder through Google Drive, OneDrive or SharePoint, and folder permissions become the access model.
 
-## How the skill works
+## How folder-agent-architect works
 
 | Phase | What happens | Gate |
 |---|---|---|
@@ -57,18 +64,20 @@ Guardrails, not gates: the work keeps moving, and it stays inside the lines.
 ## Repository layout
 
 ```
-folder-agent-architect/     # the combined skill (install this)
+folder-agent-architect/     # the full skill
   SKILL.md                  # the method; routes to everything else
   references/               # interview.md, security.md, core.md, forms.md, bundle-from-sources.md, system-map.md
   assets/templates/         # brief.md plus the ICM starters
   scripts/                  # optional standard-library Python checks
   LICENSE-icm-architect     # MIT license for the incorporated ICM material
+three-layer-workspace/      # the quick starter
+  SKILL.md
 upstream/icm-architect/     # unmodified upstream copy, kept for diffing future updates
 ```
 
 ## Install
 
-The folder name must stay `folder-agent-architect`, because a skill's name has to match its folder.
+Install either skill or both. Keep each folder's name as it is, because a skill's name has to match its folder.
 
 | Agent | Put the folder in |
 |---|---|
@@ -79,9 +88,10 @@ The folder name must stay `folder-agent-architect`, because a skill's name has t
 | Cursor, GitHub Copilot and other Agent Skills clients | that client's skills folder |
 | Any other model | give it the folder and say "use this skill" |
 
-Then ask: *"Build me an agent for X"*, *"Structure this for agents"* or *"Audit this folder."*
+Then ask: *"Build me an agent for X"*, *"Structure this for agents"* or *"Audit this folder."* For the quick starter, ask: *"Set up a three-layer workspace for X."*
 
 ## Credits
 
 - The ICM method, forms, templates and scripts come from [RinDig/icm-architect](https://github.com/RinDig/icm-architect) by Jake Van Clief (MIT). The paper is *Interpretable Context Methodology: Folder Structure as Agent Architecture* (Van Clief & McDermott, arXiv:2603.16021).
+- `three-layer-workspace` is based on Jake Van Clief's video [Stop Building AI Agents. Use This Folder System Instead.](https://www.youtube.com/watch?v=MkN-ss2Nl10) Additions that aren't from the video are marked **(added)** in the skill.
 - The interview layer, definition-of-done workflow, security guardrails and approval gates are by Mark Maxwell.
