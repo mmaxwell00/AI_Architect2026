@@ -95,3 +95,7 @@ Then ask: *"Build me an agent for X"*, *"Structure this for agents"* or *"Audit 
 - The ICM method, forms, templates and scripts come from [RinDig/icm-architect](https://github.com/RinDig/icm-architect) by Jake Van Clief (MIT). The paper is *Interpretable Context Methodology: Folder Structure as Agent Architecture* (Van Clief & McDermott, arXiv:2603.16021).
 - `three-layer-workspace` is based on Jake Van Clief's video [Stop Building AI Agents. Use This Folder System Instead.](https://www.youtube.com/watch?v=MkN-ss2Nl10) Additions that aren't from the video are marked **(added)** in the skill.
 - The interview layer, definition-of-done workflow, security guardrails and approval gates are by Mark Maxwell.
+
+## License
+
+[MIT](LICENSE). You can use, change and share these skills, as long as you keep the copyright and license notice. The ICM material by Jake Van Clief keeps its own MIT license, in [folder-agent-architect/LICENSE-icm-architect](folder-agent-architect/LICENSE-icm-architect) and [upstream/icm-architect/LICENSE](upstream/icm-architect/LICENSE).
